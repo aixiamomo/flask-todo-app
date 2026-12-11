@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.env.*
+venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+todo.sqlite-journal
+todo.sqlite-wal
+todo.sqlite-shm
+report.md

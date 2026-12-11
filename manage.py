@@ -1,17 +1,15 @@
-# -*- coding: utf-8 -*-
+from flask.cli import FlaskGroup
+from flask_migrate import Migrate
 
 from application import create_app
 from application.extensions import db
-from flask_script import Manager, Server
-from flask_migrate import Migrate, MigrateCommand
 
-app = create_app('default')
 
-manager = Manager(app)
-migrate = Migrate(app, db)
+def create_cli_app():
+    app = create_app('production')
+    Migrate(app, db)
+    return app
 
-manager.add_command('runserver', Server(host='127.0.0.1', port=7345))
-manager.add_command('db', MigrateCommand)
 
 if __name__ == '__main__':
-    manager.run()
+    FlaskGroup(create_app=create_cli_app)()
